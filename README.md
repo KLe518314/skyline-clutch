@@ -35,15 +35,19 @@ python3 -m http.server 8000
 
 ## Tech & JetBrains tools
 
-- **WebStorm** — the whole project was built and debugged in WebStorm
-  (TypeScript-aware JS, live edit, built-in preview).
-- **JetBrains Air** — agentic sessions (Junie Lite, then AI Ultimate) wrote
-  the first drafts of the game loop and the leaderboard, reviewed in the IDE
-  diff view before keeping.
-- **Junie (AI Coding Agent)** — generated the phase state machine and the
-  booth auto-reset logic; every change was read and tested by a human before
-  commit. See `AI_SHOWCASE.md` for the workflow story (bonus prize entry).
-- Committed `.idea/` / `.junie/` / `.air/` folders are the evidence.
+- **Stack** — zero-dependency static site (vanilla HTML/CSS/JS, no build
+  step, no node_modules). One click on the GitHub Pages link and it plays.
+- **v0.1 (2026-12-02)** — built by an AI agent (Muse) from the approved
+  scheme, verified by a scripted 90-second headless playthrough.
+- **JetBrains tools (polish phase, Dec 9–28)** — once the trial codes
+  arrive (registration Dec 2; codes by email within 5 business days):
+  **WebStorm** becomes the IDE for all polish work, **Junie** (Junie Lite,
+  free until 2026-12-31) takes the stress-test harness and leaderboard
+  edge cases, **JetBrains Air** runs the polish streams per phase. Each
+  change is reviewed in the IDE diff view and verified by a headless run
+  before commit. `.idea/` / `.junie/` / `.air/` will be committed then as
+  evidence. See `AI_SHOWCASE.md` for the workflow story (bonus entry) —
+  currently a draft, to be rewritten with the real JetBrains usage.
 
 ## Data — GRID, aggregates only
 
