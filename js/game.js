@@ -17,6 +17,13 @@
   function show(id) {
     screens.forEach(function (s) { $(s).classList.toggle("hidden", s !== id); });
     $("hud").classList.toggle("hidden", id === "screen-attract" || id === "screen-board");
+    if (id === "screen-attract") renderAttractTop3();
+  }
+  function renderAttractTop3() {
+    var top = loadBoard().sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
+    $("attract-top3").textContent = top.length
+      ? "TODAY'S TOP 3 — " + top.map(function (e, i) { return (i + 1) + ". " + e.tag + " " + e.score + " PTS"; }).join(" · ")
+      : "No scores yet today — be the first.";
   }
   function beep(freq, ms) {
     if (muted) return;
@@ -71,7 +78,7 @@
     else if (state.timeLeft === 30 && state.phase === "peek") startClutch();
     else if (state.timeLeft <= 0) finish();
   }
-  function addScore(n) { state.score += n; $("score").textContent = String(state.score); }
+  function addScore(n) { state.score = Math.max(0, state.score + n); $("score").textContent = String(state.score); }
 
   /* ---------- Phase 1: Draft Dash ---------- */
   function renderDraft() {
@@ -103,7 +110,11 @@
     state.draftIdx += 1;
     setTimeout(function () {
       if (!state || state.phase !== "draft") return;
-      if (state.draftIdx >= DRAFT_ROUNDS.length) state.draftIdx = 0;
+      if (state.draftIdx >= DRAFT_ROUNDS.length) {
+        $("draft-prompt").textContent = "Draft complete — Operator Peek starts soon.";
+        $("draft-cards").innerHTML = "";
+        return;
+      }
       if (state.timeLeft > 60) renderDraft();
     }, 1600);
   }
