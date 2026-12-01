@@ -1,0 +1,108 @@
+/* Skyline Clutch — original artwork, CSS only. Cloud9 blue + JetBrains purple. */
+:root {
+  --bg: #0a1428;
+  --bg2: #0e1e3d;
+  --panel: #12264d;
+  --line: #24457e;
+  --text: #eaf2ff;
+  --muted: #9db4dd;
+  --c9: #00a3e0;
+  --jb: #7a5cff;
+  --good: #2fd47a;
+  --bad: #ff5a5a;
+  --warn: #ffb02e;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  overflow-x: hidden;
+}
+#app { max-width: 1080px; margin: 0 auto; min-height: 100vh; padding: 12px 20px 40px; }
+.hidden { display: none !important; }
+.kicker { color: var(--c9); letter-spacing: .18em; font-size: 13px; font-weight: 700; }
+.fine { color: var(--muted); font-size: 13px; margin-top: 14px; }
+.link-btn { background: none; border: none; color: var(--c9); cursor: pointer; font-size: 13px; text-decoration: underline; }
+
+/* HUD */
+#hud { display: flex; justify-content: space-between; align-items: center; padding: 10px 4px; border-bottom: 2px solid var(--line); margin-bottom: 18px; }
+.logo { font-weight: 900; font-size: 20px; letter-spacing: .06em; }
+.tag { color: var(--muted); font-size: 12px; margin-left: 10px; letter-spacing: .14em; }
+#phase-label { color: var(--warn); font-weight: 800; letter-spacing: .12em; }
+#timer { font-size: 30px; font-weight: 900; color: var(--c9); }
+.timer-unit { color: var(--muted); margin-right: 16px; }
+#score { font-size: 30px; font-weight: 900; }
+.score-unit { color: var(--muted); font-size: 13px; margin-left: 4px; }
+
+/* Screens */
+.screen { text-align: center; padding-top: 18px; }
+.screen h1 { font-size: 84px; line-height: .95; font-weight: 900; letter-spacing: .02em; margin: 14px 0; }
+.screen h2 { font-size: 56px; font-weight: 900; margin: 10px 0; }
+.sub { color: var(--muted); font-size: 18px; line-height: 1.5; }
+.how { display: flex; gap: 12px; justify-content: center; margin: 26px 0; flex-wrap: wrap; }
+.how div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; width: 250px; text-align: left; }
+.how b { display: block; color: var(--c9); margin-bottom: 6px; }
+.how span { color: var(--muted); font-size: 14px; }
+.big-btn { background: var(--c9); color: #04101f; border: none; border-radius: 10px; padding: 16px 42px; font-size: 20px; font-weight: 900; letter-spacing: .06em; cursor: pointer; margin-top: 10px; }
+.big-btn:hover { filter: brightness(1.15); }
+.big-btn.small { font-size: 16px; padding: 12px 26px; }
+
+.phase-intro { color: var(--muted); letter-spacing: .12em; font-size: 15px; margin-bottom: 16px; }
+.phase-intro .good { color: var(--good); }
+.prompt { font-size: 20px; margin: 12px 0 4px; }
+.feedback { min-height: 26px; font-size: 17px; font-weight: 700; margin: 10px 0; }
+.feedback.ok { color: var(--good); }
+.feedback.no { color: var(--bad); }
+.progress { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; margin-top: 18px; }
+
+/* Draft */
+.enemy-comp { display: flex; gap: 12px; justify-content: center; }
+.role-card { background: var(--panel); border: 2px solid var(--line); border-radius: 12px; width: 170px; padding: 16px 10px; }
+.role-card .glyph { font-size: 44px; line-height: 1; display: block; margin-bottom: 8px; }
+.role-card .role-name { font-weight: 900; font-size: 17px; display: block; }
+.role-card .role-desc { color: var(--muted); font-size: 13px; display: block; margin-top: 6px; line-height: 1.4; }
+.role-card.enemy { border-color: var(--bad); }
+.role-card.pickable { cursor: pointer; }
+.role-card.pickable:hover { border-color: var(--c9); transform: translateY(-3px); }
+.cards { display: flex; gap: 12px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+
+/* Peek */
+#peek-map { position: relative; height: 380px; background: linear-gradient(180deg, var(--bg2), #0a1730); border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+.lane { position: absolute; top: 0; bottom: 0; border-right: 1px dashed var(--line); width: 20%; }
+.lane[data-lane="0"] { left: 0; } .lane[data-lane="1"] { left: 20%; } .lane[data-lane="2"] { left: 40%; }
+.lane[data-lane="3"] { left: 60%; } .lane[data-lane="4"] { left: 80%; border-right: none; }
+.lane-name { position: absolute; top: 8px; left: 8px; color: var(--muted); font-size: 12px; letter-spacing: .12em; }
+.peek-target { position: absolute; width: 92px; height: 92px; border-radius: 50%; border: 3px solid #fff; cursor: pointer; font-size: 34px; font-weight: 900; color: #04101f; z-index: 2; transform: translate(-50%, -50%); }
+.peek-target.good { background: var(--good); }
+.peek-target.bad { background: var(--bad); }
+
+/* Clutch */
+.intel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; font-size: 18px; line-height: 1.5; max-width: 720px; margin: 0 auto 16px; text-align: left; }
+.intel b { color: var(--warn); }
+.clutch-map { display: flex; gap: 12px; justify-content: center; margin-bottom: 16px; }
+.zone { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; width: 200px; padding: 14px; text-align: left; }
+.zone b { display: block; margin-bottom: 8px; }
+.zone .bar { height: 12px; background: #0a1730; border-radius: 6px; overflow: hidden; }
+.zone .bar i { display: block; height: 100%; background: var(--warn); }
+.zone span { color: var(--muted); font-size: 13px; }
+.choices { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.choices button { background: var(--panel); color: var(--text); border: 2px solid var(--line); border-radius: 10px; padding: 16px 24px; font-size: 17px; font-weight: 800; cursor: pointer; }
+.choices button:hover { border-color: var(--c9); }
+
+/* Results / board */
+.final-score { font-size: 48px; font-weight: 900; color: var(--c9); }
+.breakdown { display: flex; gap: 12px; justify-content: center; margin: 18px 0; flex-wrap: wrap; }
+.breakdown div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px; }
+.breakdown b { display: block; font-size: 24px; }
+.breakdown span { color: var(--muted); font-size: 13px; }
+#initials { font-size: 24px; font-weight: 900; text-align: center; text-transform: uppercase; width: 120px; padding: 8px; margin: 10px 8px 0 0; background: var(--bg2); color: var(--text); border: 2px solid var(--line); border-radius: 8px; }
+.board { list-style: none; max-width: 520px; margin: 20px auto; text-align: left; }
+.board li { display: flex; justify-content: space-between; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; font-size: 18px; }
+.board li:first-child { border-color: var(--warn); }
+@media (max-width: 700px) {
+  .screen h1 { font-size: 52px; }
+  #timer, #score { font-size: 22px; }
+  #peek-map { height: 300px; }
+}

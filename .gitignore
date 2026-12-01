@@ -1,0 +1,9 @@
+# Skyline Clutch — never commit GRID raw data (license: no redistribution)
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+node_modules/
+.DS_Store
