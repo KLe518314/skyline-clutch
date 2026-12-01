@@ -170,7 +170,7 @@
     var s = CLUTCH[state.clutchIdx];
     $("clutch-intel").innerHTML = s.intel;
     $("clutch-map").innerHTML = s.zones.map(function (z) {
-      return '<div class="zone"><b>' + z[0] + '</b><div class="bar"><i style="width:' + z[1] + '%"></i></div><span>Trap density ' + z[1] + '%</span></div>';
+      return '<div class="zone"><b>' + z[0] + '</b><div class="bar"><i style="width:' + z[1] + '%"></i></div><span>' + z[1] + '% · ' + z[2] + '</span></div>';
     }).join("");
     $("clutch-round").textContent = "Call " + (state.clutchIdx + 1) + " / " + CLUTCH.length;
     $("clutch-feedback").textContent = "";

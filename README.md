@@ -65,8 +65,11 @@ git ls-files | grep -Ei '\.(zst|jsonl|parquet|sqlite|duckdb)$|stl-hackathon-2026
 # must print nothing
 ```
 
-Data status: `PROVISIONAL` until the 2026-12-07 design freeze, when the
-placeholder aggregates in `js/insights.js` are replaced by measured ones.
+Data status: `MEASURED 2026-12-02` — every number in `js/insights.js` is a
+real aggregate from the GRID starter meta CSVs (VAL n=20,811 agent-games;
+LoL n=17,390 champion-games; C9 VAL 45 games, C9 GC 21 games, C9 Kia 142
+games). No placeholder values remain. Method: role pick shares from
+`meta/characters.csv`, team tendencies from `meta/rosters.csv`.
 
 ## Booth-ready checklist
 
