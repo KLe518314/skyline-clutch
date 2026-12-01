@@ -96,8 +96,9 @@ Raw GRID data was never committed (`.gitignore` + pre-push check).
 
 - Live demo: https://kle518314.github.io/skyline-clutch/
 - Repo: https://github.com/KLe518314/skyline-clutch (MIT, public)
-- Demo video: TODO — YouTube URL after kle uploads
-  (`demo-video/skyline-clutch-demo.mp4`, 1:46, in repo)
+- Demo video: https://www.youtube.com/watch?v=u4Z9b5OVyZc (public, on the
+  NightShiftFiles channel, uploaded 2026-12-02; file
+  `demo-video/skyline-clutch-demo.mp4`, 1:46, in repo)
 - Screenshots: `screenshots/` (01 attract, 02 draft, 03 peek,
   04 results)
 - Bonus entry ($1,000 Best AI-Powered Workflow Story): `AI_SHOWCASE.md`
@@ -105,7 +106,7 @@ Raw GRID data was never committed (`.gitignore` + pre-push check).
 
 ## Submission checklist (for 2027-01-11)
 
-- [ ] Video uploaded to YouTube (public), URL pasted above
+- [x] Video uploaded to YouTube (public), URL pasted above
 - [ ] `AI_SHOWCASE.md` rewritten with real JetBrains usage
 - [ ] `.idea/` / `.junie/` / `.air/` committed as evidence
 - [ ] Devpost draft created with 4 screenshots + description above
